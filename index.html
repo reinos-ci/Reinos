@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Conquista del Buen Gobierno</title>
+
+  <!-- Fuente medieval -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=MedievalSharp&display=swap" />
+
+  <style>
+    :root {
+      --oro: #d4af37;
+      --texto-claro: #f4e2c1;
+      --texto-oscuro: #3b2f2f;
+    }
+
+    body {
+      margin: 0;
+      padding: 40px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: 'MedievalSharp', cursive;
+      color: var(--texto-claro);
+      min-height: 100vh;
+      background-image: 
+        linear-gradient(135deg, rgba(200,180,160,0.10) 0%, rgba(220,200,180,0.05) 50%, rgba(180,160,140,0.08) 100%),
+        url('castle.jpg'),
+        url('https://content.presspage.com/uploads/685/1920_segoviacastle-photobyisabeldeacutenizonunsplash-3.jpg?10000'),
+        url('https://content.presspage.com/uploads/685/800_neuschwansteincastle-photobybharatpatilonunsplash-3.jpg?10000');
+      background-size: cover, cover, cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      background-color: #d4c5b9;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: 
+        radial-gradient(ellipse 150% 100% at center 30%, rgba(255,230,200,0.07) 0%, transparent 60%),
+        linear-gradient(180deg, rgba(250,230,210,0.05) 0%, rgba(0,0,0,0.06) 100%);
+      pointer-events: none;
+      z-index: 3;
+      mix-blend-mode: screen;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(ellipse at 50% 50%, transparent 20%, rgba(0,0,0,0.06) 100%);
+      pointer-events: none;
+      z-index: 2;
+      mix-blend-mode: multiply;
+    }
+
+    .marco-dorado {
+      position: fixed;
+      inset: 12px;
+      border-radius: 18px;
+      pointer-events: none;
+      border: 6px double rgba(212,175,55,0.95);
+      mix-blend-mode: overlay;
+      filter: drop-shadow(0 8px 18px rgba(0,0,0,0.6));
+      box-shadow: 0 10px 30px rgba(131, 85, 85, 0.55);
+      z-index: 10;
+    }
+
+    h1 {
+      margin: 0 0 18px 0;
+      font-size: 2.6rem;
+      letter-spacing: 0.12em;
+      color: var(--oro);
+      text-shadow: 3px 3px 6px rgba(0,0,0,0.85), 0 0 26px rgba(212,175,55,0.45);
+      z-index: 20;
+    }
+
+    .container {
+      max-width: 520px;
+      width: calc(100% - 48px);
+      padding: 28px 22px;
+      background: rgba(12,8,6,0.48);
+      backdrop-filter: blur(6px) saturate(110%);
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.06);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+      z-index: 20;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 16px;
+      border-radius: 8px;
+      border: 2px solid var(--oro);
+      font-size: 1.05rem;
+      background-color: var(--texto-claro);
+      color: var(--texto-oscuro);
+    }
+
+    button {
+      width: 100%;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      background-color: var(--oro);
+      color: var(--texto-oscuro);
+    }
+
+    button:hover {
+      background-color: #b8860b;
+      transform: translateY(-1px);
+    }
+
+    .mensaje {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      min-height: 1.4em;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="marco-dorado"></div>
+
+  <audio id="trompetas-audio" src="trompetas.mp3" preload="auto"></audio>
+
+  <h1>La Conquista del Buen Gobierno</h1>
+
+  <div class="container">
+    <label for="nombre">Ingresa tu nombre, noble guerrero:</label>
+    <input type="text" id="nombre" placeholder="Escribe tu nombre" />
+    <button id="btnAceptar">Descubrir mi Reino</button>
+    <div class="mensaje" id="mensaje" aria-live="polite"></div>
+  </div>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', function() {
+      const audio = document.getElementById('trompetas-audio');
+      if (audio) {
+        audio.volume = 0.7;
+        audio.play().catch(() => {});
+      }
+    });
+
+    /* FRASES POR REINO */
+    const fraseAeralis = "Aeralis te acoge, donde el viento guía solo a quienes saben decidir con claridad.";
+    const fraseSylvaria = "Sylvaria reconoce tu espíritu, afinado con la magia tranquila del bosque.";
+    const fraseDrakoria = "Drakoria enciende tu paso, pues en tu interior arde una llama que no se rinde.";
+    const fraseEldoria = "Eldoria te saluda, portador de una luz que inspira propósito.";
+
+    /* MATRIZ DE REINOS */
+    const datos = {
+      "yamith":       { titulo: "Gran Maestro del Consejo", reino: "Aeralis", frase: fraseAeralis },
+      "carlos":       { titulo: "Caballero del Alba",       reino: "Eldoria", frase: fraseEldoria },
+      "ana":          { titulo: "Guardiana del Bosque",     reino: "Sylvaria", frase: fraseSylvaria },
+      "andres":       { titulo: "Vigilante del Fuego",      reino: "Drakoria", frase: fraseDrakoria },
+      "jesica paola": { titulo: "Consejera Real",           reino: "Eldoria", frase: fraseEldoria },
+
+      /* Drakoria */
+      "andres.sanabria":    { titulo: "habitante", reino: "DRAKORIA", frase: fraseDrakoria },
+      "cristian.africano":  { titulo: "habitante", reino: "DRAKORIA", frase: fraseDrakoria },
+      "edwin.camacho":      { titulo: "habitante", reino: "DRAKORIA", frase: fraseDrakoria },
+      "giovanni.blanco":    { titulo: "habitante", reino: "DRAKORIA", frase: fraseDrakoria },
+      "juan.hernandez":     { titulo: "habitante", reino: "DRAKORIA", frase: fraseDrakoria },
+      "katherine.velasco":  { titulo: "habitante", reino: "DRAKORIA", frase: fraseDrakoria },
+      "monica.mojica":      { titulo: "habitante", reino: "DRAKORIA", frase: fraseDrakoria },
+      "rene.ramirez":       { titulo: "habitante", reino: "DRAKORIA", frase: fraseDrakoria },
+      "rodulfo.becerra":    { titulo: "habitante", reino: "DRAKORIA", frase: fraseDrakoria },
+      "sergio.urquijo":     { titulo: "habitante", reino: "DRAKORIA", frase: fraseDrakoria },
+
+      /* Sylvaria */
+      "sara.gonzalez":      { titulo: "habitante", reino: "SYLVARIA", frase: fraseSylvaria },
+      "alexander.acosta":   { titulo: "habitante", reino: "SYLVARIA", frase: fraseSylvaria },
+      "gloria.gutierrez":   { titulo: "habitante", reino: "SYLVARIA", frase: fraseSylvaria },
+      "jeniffer.vasquez":   { titulo: "habitante", reino: "SYLVARIA", frase: fraseSylvaria },
+      "jennifer.cuesta":    { titulo: "habitante", reino: "SYLVARIA", frase: fraseSylvaria },
+      "jessika.figueroa":   { titulo: "habitante", reino: "SYLVARIA", frase: fraseSylvaria },
+      "martha.valenzuela":  { titulo: "habitante", reino: "SYLVARIA", frase: fraseSylvaria },
+      "rocio.quinche":      { titulo: "habitante", reino: "SYLVARIA", frase: fraseSylvaria },
+      "sandra.vallejo":     { titulo: "habitante", reino: "SYLVARIA", frase: fraseSylvaria },
+
+      /* Aeralis */
+      "catalina.jurado":     { titulo: "habitante", reino: "AERALIS", frase: fraseAeralis },
+      "cindy.rozo":          { titulo: "habitante", reino: "AERALIS", frase: fraseAeralis },
+      "diana.morales":       { titulo: "habitante", reino: "AERALIS", frase: fraseAeralis },
+      "ibeth.duarte":        { titulo: "habitante", reino: "AERALIS", frase: fraseAeralis },
+      "ingrid.picon":        { titulo: "habitante", reino: "AERALIS", frase: fraseAeralis },
+      "laura.arzayus":       { titulo: "habitante", reino: "AERALIS", frase: fraseAeralis },
+      "lucero.castellanos":  { titulo: "habitante", reino: "AERALIS", frase: fraseAeralis },
+      "oscar.garcia":        { titulo: "habitante", reino: "AERALIS", frase: fraseAeralis },
+      "sandra.angarita":     { titulo: "habitante", reino: "AERALIS", frase: fraseAeralis },
+
+      /* Eldoria */
+      "alma.bernal":         { titulo: "habitante", reino: "ELDORIA", frase: fraseEldoria },
+      "carlos.bermudes":     { titulo: "habitante", reino: "ELDORIA", frase: fraseEldoria },
+      "diana.wilches":       { titulo: "habitante", reino: "ELDORIA", frase: fraseEldoria },
+      "juliana.vinasco":     { titulo: "habitante", reino: "ELDORIA", frase: fraseEldoria },
+      "luis.ariza":          { titulo: "habitante", reino: "ELDORIA", frase: fraseEldoria },
+      "olga.rodriguez":      { titulo: "habitante", reino: "ELDORIA", frase: fraseEldoria },
+      "sandra.villabona":    { titulo: "habitante", reino: "ELDORIA", frase: fraseEldoria },
+      "wilver.delgado":      { titulo: "habitante", reino: "ELDORIA", frase: fraseEldoria },
+      "yarima.rueda":        { titulo: "habitante", reino: "ELDORIA", frase: fraseEldoria }
+    };
+
+    const nombreInput = document.getElementById('nombre');
+    const btnAceptar  = document.getElementById('btnAceptar');
+    const mensajeDiv  = document.getElementById('mensaje');
+
+    function normalizarNombre(str) {
+      return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
+    }
+
+    function capitalizar(str) {
+      return str.split(/\s+/).map(s => s.charAt(0).toUpperCase() + s.slice(1).toLowerCase()).join(' ');
+    }
+
+    function mostrarMensaje() {
+      const crudo = nombreInput.value;
+      const nombreNormalizado = normalizarNombre(crudo);
+
+      // NUEVO: tomar solo el primer nombre (antes de espacio o punto)
+      const soloNombre = crudo.trim().split(/[.\s]+/)[0];
+      const nombreBonito = capitalizar(soloNombre);
+
+      if (!nombreNormalizado) {
+        mensajeDiv.textContent = "Por favor, ingresa tu nombre, guerrero.";
+        return;
+      }
+
+      const info = datos[nombreNormalizado];
+
+      if (info) {
+        mensajeDiv.textContent =
+          `¡Valiente, ${nombreBonito}! Eres ${info.titulo} del Reino de ${info.reino}. ${info.frase}`;
+      } else {
+        mensajeDiv.textContent =
+          `¡Bienvenido, ${nombreBonito}! Los pergaminos aún no registran tu linaje.`;
+      }
+    }
+
+    btnAceptar.addEventListener('click', function() {
+      mostrarMensaje();
+      const audio = document.getElementById('trompetas-audio');
+      if (audio) {
+        audio.currentTime = 0;
+        audio.volume = 0.8;
+        audio.play().catch(() => {});
+      }
+    });
+
+    nombreInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        mostrarMensaje();
+        const audio = document.getElementById('trompetas-audio');
+        if (audio) audio.play().catch(() => {});
+      }
+    });
+  </script>
+
+</body>
+</html>
